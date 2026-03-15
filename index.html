@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[YOUR NAME]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:     #0d0c0b;
+      --cream:  #f2ead8;
+      --muted:  #7a7060;
+      --gold:   #b8945a;
+      --rule:   rgba(242, 234, 216, 0.1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: "Instrument Sans", sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 2rem;
+      overflow-x: hidden;
+    }
+
+    /* Film grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* Faint radial glow behind the text */
+    body::before {
+      content: '';
+      position: fixed;
+      left: -10%;
+      top: 20%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(184,148,90,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .wrapper {
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Top rule ── */
+    .top-rule {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 5.5rem;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.05s forwards;
+    }
+    .top-rule-line { flex: 1; height: 1px; background: var(--rule); }
+    .top-rule-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── Name ── */
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 300;
+      font-size: clamp(3.8rem, 11vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.18s forwards;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── Role ── */
+    .role {
+      font-size: 0.68rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.34s forwards;
+    }
+
+    /* ── Bio ── */
+    .bio {
+      font-size: 1.05rem;
+      color: rgba(242, 234, 216, 0.58);
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 4.5rem;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.48s forwards;
+    }
+
+    /* ── Section header ── */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 0;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s forwards;
+    }
+    .section-head span {
+      font-size: 0.63rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .section-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── Bullets ── */
+    .bullets { list-style: none; }
+
+    .bullets li {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 0.5rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.93rem;
+      color: rgba(242, 234, 216, 0.65);
+      line-height: 1.6;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+      transition: color 0.3s;
+    }
+    .bullets li:hover { color: var(--cream); }
+    .bullets li:nth-child(1) { animation-delay: 0.72s; }
+    .bullets li:nth-child(2) { animation-delay: 0.84s; }
+    .bullets li:nth-child(3) { animation-delay: 0.96s; }
+
+    .num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      padding-top: 0.15em;
+      opacity: 0.75;
+    }
+
+    /* ── Bottom ── */
+    .bottom-rule {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2rem;
+      margin-top: 4.5rem;
+      opacity: 0;
+      animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) 1.1s forwards;
+    }
+    .bottom-rule-line { flex: 1; height: 1px; background: var(--rule); }
+    .bottom-rule-year {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* ── Animation ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="top-rule">
+      <div class="top-rule-line"></div>
+      <span class="top-rule-label">Portfolio</span>
+    </div>
+
+    <h1>[YOUR<br><em>NAME]</em></h1>
+    <p class="role">[YOUR ROLE]</p>
+    <p class="bio">[ONE SENTENCE ABOUT YOURSELF]</p>
+
+    <div class="section-head"><span>What I do</span></div>
+
+    <ul class="bullets">
+      <li>
+        <span class="num">01</span>
+        <span>Leading cross-functional teams to ship products that users love</span>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <span>Turning complex problems into clear, actionable strategies</span>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <span>Building systems that scale — from zero to thousands of users</span>
+      </li>
+    </ul>
+
+    <div class="bottom-rule">
+      <div class="bottom-rule-line"></div>
+      <span class="bottom-rule-year">2026</span>
+    </div>
+
+  </div>
+</body>
+</html>
